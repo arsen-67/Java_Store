@@ -433,7 +433,7 @@
     .detail-video-frame {
       width: 100%;
       max-width: 100%;
-      margin: 0 auto 10px;
+      margin: 0 auto 16px;
       border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--border);
@@ -448,32 +448,6 @@
       object-fit: contain;
       display: block;
       background: #000;
-    }
-
-    .video-seek-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .seek-btn {
-      padding: 7px 14px;
-      border-radius: var(--radius-xs);
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .seek-btn:hover {
-      border-color: var(--border-hover);
-      background: var(--surface-3);
     }
 
     .detail-badges {
@@ -975,11 +949,6 @@
         <video id="detailVideo" controls playsinline preload="metadata"></video>
       </div>
 
-      <div class="video-seek-bar">
-        <button class="seek-btn" id="seekBackBtn" type="button">⏪ -10s</button>
-        <button class="seek-btn" id="seekForwardBtn" type="button">+10s ⏩</button>
-      </div>
-
       <div class="detail-badges">
         <span class="detail-cat" id="detailBadge">CALISPAIN</span>
         <span class="detail-oos" id="detailOosBadge" style="display:none;">OUT OF STOCK</span>
@@ -1453,17 +1422,6 @@
       updateDetailContactLink();
       switchView("detail", { keepDetailItem: true });
     }
-
-    function seekDetailVideo(deltaSeconds) {
-      const videoEl = getDetailVideo();
-      if (!videoEl || videoEl.tagName !== "VIDEO") return;
-      const duration = Number.isFinite(videoEl.duration) ? videoEl.duration : Infinity;
-      const nextTime = Math.max(0, Math.min(duration, (videoEl.currentTime || 0) + deltaSeconds));
-      videoEl.currentTime = nextTime;
-    }
-
-    document.getElementById("seekBackBtn").addEventListener("click", () => seekDetailVideo(-10));
-    document.getElementById("seekForwardBtn").addEventListener("click", () => seekDetailVideo(10));
 
     document.getElementById("closeDetailBtn").addEventListener("click", () => {
       switchView("home");
